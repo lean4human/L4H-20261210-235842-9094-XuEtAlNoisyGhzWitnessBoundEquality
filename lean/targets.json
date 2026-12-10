@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235842-9094-XuEtAlNoisyGhzWitnessBoundEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the optimized witness estimate from the real expectation $w_{n,d}(p)=\\operatorname{Re}\\operatorname{Tr}(\\rho_{n,d}(p)W_{n,d})$ by\n$$\n\\epsilon_o^{n,d}(p)=\\sup_{r\\in\\mathbb R}\\bigl\\{r\\,w_{n,d}(p)-\\widehat E_G(rW_{n,d})\\bigr\\},\n\\qquad\n\\widehat E_G(rW_{n,d})=\n\\sup_{\\|\\psi\\|=1,\\ \\phi\\in\\mathcal B_{n,d}}\n\\bigl\\{\\langle\\psi,(rW_{n,d}+|\\phi\\rangle\\langle\\phi|)\\psi\\rangle-1\\bigr\\}.\n$$\nDoes the equality\n$$\n\\epsilon_o^{n,d}(p)=E_G(\\rho_{n,d}(p))\n$$\nhold for every pair of integers $n,d\\ge 3$ and every real $p\\in[0,1]$?",
+          "title": "Does the optimized GHZ witness bound attain the geometric measure?",
+          "value": "The question asks whether a single optimized witness expectation suffices to recover the geometric measure throughout the white-noise GHZ family."
+        },
+        "zh": {
+          "statement": "由见证算符的实期望值 $w_{n,d}(p)=\\operatorname{Re}\\operatorname{Tr}(\\rho_{n,d}(p)W_{n,d})$ 定义优化后的下界\n$$\n\\epsilon_o^{n,d}(p)=\\sup_{r\\in\\mathbb R}\\bigl\\{r\\,w_{n,d}(p)-\\widehat E_G(rW_{n,d})\\bigr\\},\n\\qquad\n\\widehat E_G(rW_{n,d})=\n\\sup_{\\|\\psi\\|=1,\\ \\phi\\in\\mathcal B_{n,d}}\n\\bigl\\{\\langle\\psi,(rW_{n,d}+|\\phi\\rangle\\langle\\phi|)\\psi\\rangle-1\\bigr\\}.\n$$\n对所有整数 $n,d\\ge 3$ 和所有实数 $p\\in[0,1]$，等式\n$$\n\\epsilon_o^{n,d}(p)=E_G(\\rho_{n,d}(p))\n$$\n是否成立？",
+          "title": "优化后的 GHZ 见证下界是否等于几何纠缠度？",
+          "value": "此问题检验单个纠缠见证的期望值在优化后能否确定整个白噪声 GHZ 态族的几何纠缠度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xin-Yu Xu",
+          "Qing Zhou",
+          "Shuai Zhao",
+          "Shu-Ming Hu",
+          "Li Li",
+          "Nai-Le Liu",
+          "Kai Chen"
+        ],
+        "locator": "arXiv:2211.05563v1, Section 4.2, last paragraph on page 12.",
+        "path": "README.md",
+        "prior_credit": "Xu and coauthors posed the question in the 2022 preprint. The Trureturing archive records a Lean refutation by a strict gap for three qutrits at white-noise fraction three eighths.",
+        "revision": "3bb1fc0c1d28691fdd87391d7825ac6596389f16",
+        "sha256": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342"
+      },
+      "state": "preparing",
+      "target_digest": "d2a140ba48d95c1ec70aafd0554e5701d01069bdd1f97356540f1e631a4a164c"
+    }
+  }
 }
