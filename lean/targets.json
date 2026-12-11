@@ -24,6 +24,30 @@
           "value": "此问题检验单个纠缠见证的期望值在优化后能否确定整个白噪声 GHZ 态族的几何纠缠度。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed party count and dimension are both three. Noiseless and fully mixed states at the two ends of the noise interval are included, and zero ensemble weights are allowed.",
+        "correspondence": {
+          "conclusion": "The target asserts equality of two real numbers at each admissible parameter tuple, with the optimized lower bound on the left and the geometric convex roof on the right.",
+          "correspondence": "Basis amplitudes encode the tensor product space, and the matrix and finite ensemble definitions reproduce the operations in the source, including the real parts of Hermitian expectations.",
+          "definitions": "Section 2.1 supplies the pure biseparable states. Section 4.2 specifies the state, geometric measure, witness expectation and two optimizations. The orthogonal set in Appendix B.3 fixes how the witness counts distinct basis words.",
+          "hypotheses": "The registered universal reading covers natural party counts and local dimensions at least three and every real noise fraction in the closed unit interval.",
+          "reviewer": "site-review-ljTlrp7Moahu-fXAIYRnAbqGUx997FcdtCK1Yc3GZ5M",
+          "scope": "The question is registered on the nondegenerate multipartite qudit range fixed in the Trureturing dossier. Its experimental motivation comes from Xu and coauthors, and the later strict-gap refutation has separate attribution.",
+          "source_statement": "The final paragraph of Section 4.2 on page 12 of arXiv version one asks whether the optimized witness bound equals the geometric measure of the corresponding noisy GHZ state."
+        },
+        "dependencies": "The target uses Mathlib for finite coordinates, complex matrices, real scalar actions, and real suprema and infima. The pinned Trureturing result is used in the separate solution file.",
+        "domains": "Computational words consist of one of the available local symbols for each party. State amplitudes and matrices are complex, while noise, slopes, probabilities, and the optimized values are real.",
+        "evidence": {
+          "audit_sha256": "7f102b034a6e5680379679a11476629e1b54b1d35f280f092ab396fc25389ccf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f6919f8d808709971b0a3750c8fb3440452bff81c669df3cc2285e5f2c0a362"
+        },
+        "nonvacuity": "Three parties and three levels with any real noise fraction in the closed interval are admissible. A constant basis word is a unit biseparable vector, zero is an allowed slope, and the noisy density matrix has a finite normalized pure state ensemble.",
+        "preparer": "site-publication-3bb1fc0c1d28691fdd87391d7825ac6596389f16",
+        "reviewer": "site-review-ljTlrp7Moahu-fXAIYRnAbqGUx997FcdtCK1Yc3GZ5M",
+        "source_sha256": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342",
+        "target_digest": "d2a140ba48d95c1ec70aafd0554e5701d01069bdd1f97356540f1e631a4a164c"
+      },
       "source": {
         "authors": [
           "Xin-Yu Xu",
@@ -40,7 +64,7 @@
         "revision": "3bb1fc0c1d28691fdd87391d7825ac6596389f16",
         "sha256": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2a140ba48d95c1ec70aafd0554e5701d01069bdd1f97356540f1e631a4a164c"
     }
   }
