@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $H_{n,d}=(\\mathbb C^d)^{\\otimes n}$ with its standard computational basis. Set\n$$\n|G_{n,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{j=0}^{d-1}|j\\rangle^{\\otimes n},\n\\qquad\n\\rho_{n,d}(p)=\\frac{p}{d^n}I+(1-p)|G_{n,d}\\rangle\\langle G_{n,d}|.\n$$",
+      "id": "noisy-ghz-state",
+      "lean_fragment": "noncomputable def xuGhzNoisyState (n d : ℕ) (p : ℝ) :\n    Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ :=\n  (p / (d : ℝ) ^ n) • 1 + (1 - p) • xuGhzRankOne (xuGhzVector n d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_{n,d}$ be the orthogonal projector onto the span of the computational basis words that use at most two distinct symbols, including the words with a single symbol. Set $W_{n,d}=P_{n,d}/d-|G_{n,d}\\rangle\\langle G_{n,d}|$.",
+      "id": "support-and-witness",
+      "lean_fragment": "noncomputable def xuGhzSupport (n d : ℕ) : Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ := by\n  classical\n  exact diagonal fun x => if (Finset.univ.image x).card ≤ 2 then 1 else 0\n\nnoncomputable def xuGhzWitness (n d : ℕ) : Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ :=\n  (1 / (d : ℝ)) • xuGhzSupport n d - xuGhzRankOne (xuGhzVector n d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal B_{n,d}$ be the set of unit vectors in $H_{n,d}$ that are tensor products across some bipartition with both parts nonempty. For a unit vector $\\psi$, set",
+      "id": "pure-biseparability",
+      "lean_fragment": "def xuGhzIsBiseparable {n d : ℕ} (φ : XuGhzWord n d → ℂ) : Prop :=\n  xuGhzIsUnit φ ∧ ∃ a : Finset (Fin n), a.Nonempty ∧ aᶜ.Nonempty ∧\n    ∃ u : (a → Fin d) → ℂ, ∃ v : (↥aᶜ → Fin d) → ℂ,\n      ∀ x, φ x = u (fun i => x i) * v (fun i => x i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal B_{n,d}$ be the set of unit vectors in $H_{n,d}$ that are tensor products across some bipartition with both parts nonempty. For a unit vector $\\psi$, set\n$$\nE_G(\\psi)=1-\\sup_{\\phi\\in\\mathcal B_{n,d}}|\\langle\\phi,\\psi\\rangle|^2.\n$$",
+      "id": "pure-geometric-measure",
+      "lean_fragment": "noncomputable def xuGhzPureMeasure {n d : ℕ} (ψ : XuGhzWord n d → ℂ) : ℝ :=\n  1 - sSup {t : ℝ | ∃ φ, xuGhzIsBiseparable φ ∧ t = Complex.normSq (star φ ⬝ᵥ ψ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix $\\rho$, define its geometric measure of genuine multipartite entanglement by the convex roof\n$$\nE_G(\\rho)=\\inf\\left\\{\\sum_{i=1}^k a_i E_G(\\psi_i)\\ \\middle|\\\n\\begin{array}{l}\nk\\ge 1,\\quad a_i\\ge 0,\\quad \\sum_{i=1}^k a_i=1,\\\\\n\\psi_i\\in H_{n,d},\\quad \\|\\psi_i\\|=1,\\quad\n\\rho=\\sum_{i=1}^k a_i|\\psi_i\\rangle\\langle\\psi_i|\n\\end{array}\\right\\}.\n$$\nThe infimum allows every finite ensemble satisfying these conditions.",
+      "id": "mixed-geometric-measure",
+      "lean_fragment": "noncomputable def xuGhzConvexRoof {n d : ℕ}\n    (ρ : Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ) : ℝ :=\n  sInf {t : ℝ | ∃ (k : ℕ) (a : Fin k → ℝ) (ψ : Fin k → XuGhzWord n d → ℂ),\n    (∀ i, 0 ≤ a i) ∧ (∑ i, a i) = 1 ∧ (∀ i, xuGhzIsUnit (ψ i)) ∧\n    ρ = ∑ i, a i • xuGhzRankOne (ψ i) ∧ t = ∑ i, a i * xuGhzPureMeasure (ψ i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the optimized witness estimate from the real expectation $w_{n,d}(p)=\\operatorname{Re}\\operatorname{Tr}(\\rho_{n,d}(p)W_{n,d})$ by",
+      "id": "real-witness-expectation",
+      "lean_fragment": "noncomputable def xuGhzWitnessValue (n d : ℕ) (p : ℝ) : ℝ :=\n  (trace (xuGhzNoisyState n d p * xuGhzWitness n d)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat E_G(rW_{n,d})=\n\\sup_{\\|\\psi\\|=1,\\ \\phi\\in\\mathcal B_{n,d}}\n\\bigl\\{\\langle\\psi,(rW_{n,d}+|\\phi\\rangle\\langle\\phi|)\\psi\\rangle-1\\bigr\\}.",
+      "id": "geometric-conjugate",
+      "lean_fragment": "noncomputable def xuGhzConjugate (n d : ℕ) (r : ℝ) : ℝ :=\n  sSup {t : ℝ | ∃ ψ φ, xuGhzIsUnit ψ ∧ xuGhzIsBiseparable φ ∧\n    t = (star ψ ⬝ᵥ ((r • xuGhzWitness n d + xuGhzRankOne φ) *ᵥ ψ)).re - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the optimized witness estimate from the real expectation $w_{n,d}(p)=\\operatorname{Re}\\operatorname{Tr}(\\rho_{n,d}(p)W_{n,d})$ by\n$$\n\\epsilon_o^{n,d}(p)=\\sup_{r\\in\\mathbb R}\\bigl\\{r\\,w_{n,d}(p)-\\widehat E_G(rW_{n,d})\\bigr\\},\n\\qquad\n\\widehat E_G(rW_{n,d})=\n\\sup_{\\|\\psi\\|=1,\\ \\phi\\in\\mathcal B_{n,d}}\n\\bigl\\{\\langle\\psi,(rW_{n,d}+|\\phi\\rangle\\langle\\phi|)\\psi\\rangle-1\\bigr\\}.\n$$",
+      "id": "optimized-witness-estimate",
+      "lean_fragment": "noncomputable def xuGhzOptimizedBound (n d : ℕ) (p : ℝ) : ℝ :=\n  sSup {t : ℝ | ∃ r : ℝ, t = r * xuGhzWitnessValue n d p - xuGhzConjugate n d r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equality\n$$\n\\epsilon_o^{n,d}(p)=E_G(\\rho_{n,d}(p))\n$$\nhold for every pair of integers $n,d\\ge 3$ and every real $p\\in[0,1]$?",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 3 ≤ n → 3 ≤ d → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n    xuGhzOptimizedBound n d p = xuGhzConvexRoof (xuGhzNoisyState n d p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bb1fc0c1d28691fdd87391d7825ac6596389f16",
+  "reading": {
+    "en": {
+      "contribution": "The formalization represents the normalized GHZ vector and its white noise mixture in the computational basis. It compares the supremum over real witness slopes with the convex roof over all admissible finite ensembles of unit pure states.",
+      "credit": "Xin-Yu Xu, Qing Zhou, Shuai Zhao, Shu-Ming Hu, Li Li, Nai-Le Liu, and Kai Chen posed the equality question in their November 2022 preprint. Trureturing later formalized a strict gap for three qutrits at a white noise fraction of three eighths.",
+      "motivation": "A single GHZ witness expectation can bound the geometric measure of genuine multipartite entanglement. The question asks whether optimizing that bound recovers the full measure for every state in the specified white noise family.",
+      "statement": "Define the optimized witness estimate from the real expectation $w_{n,d}(p)=\\operatorname{Re}\\operatorname{Tr}(\\rho_{n,d}(p)W_{n,d})$ by\n$$\n\\epsilon_o^{n,d}(p)=\\sup_{r\\in\\mathbb R}\\bigl\\{r\\,w_{n,d}(p)-\\widehat E_G(rW_{n,d})\\bigr\\},\n\\qquad\n\\widehat E_G(rW_{n,d})=\n\\sup_{\\|\\psi\\|=1,\\ \\phi\\in\\mathcal B_{n,d}}\n\\bigl\\{\\langle\\psi,(rW_{n,d}+|\\phi\\rangle\\langle\\phi|)\\psi\\rangle-1\\bigr\\}.\n$$\nDoes the equality\n$$\n\\epsilon_o^{n,d}(p)=E_G(\\rho_{n,d}(p))\n$$\nhold for every pair of integers $n,d\\ge 3$ and every real $p\\in[0,1]$?",
+      "title": "Does the optimized GHZ witness bound attain the geometric measure?"
+    },
+    "zh": {
+      "contribution": "形式化在标准计算基中表示归一化 GHZ 向量和掺入白噪声的密度矩阵，并将遍历所有实斜率的见证下界与遍历所有合格有限单位纯态系综的凸顶相比较。",
+      "credit": "Xin-Yu Xu、Qing Zhou、Shuai Zhao、Shu-Ming Hu、Li Li、Nai-Le Liu 和 Kai Chen 在二〇二二年十一月的预印本中提出等号问题。Trureturing 后来形式化了三个三能级系统在白噪声比例为八分之三时的严格间隙。",
+      "motivation": "单个 GHZ 纠缠见证的期望值可以给出真正多体纠缠几何度量的下界。此问检验优化这个下界后，能否在所考察的整个白噪声态族中得到该度量的准确值。",
+      "statement": "由见证算符的实期望值 $w_{n,d}(p)=\\operatorname{Re}\\operatorname{Tr}(\\rho_{n,d}(p)W_{n,d})$ 定义优化后的下界\n$$\n\\epsilon_o^{n,d}(p)=\\sup_{r\\in\\mathbb R}\\bigl\\{r\\,w_{n,d}(p)-\\widehat E_G(rW_{n,d})\\bigr\\},\n\\qquad\n\\widehat E_G(rW_{n,d})=\n\\sup_{\\|\\psi\\|=1,\\ \\phi\\in\\mathcal B_{n,d}}\n\\bigl\\{\\langle\\psi,(rW_{n,d}+|\\phi\\rangle\\langle\\phi|)\\psi\\rangle-1\\bigr\\}.\n$$\n对所有整数 $n,d\\ge 3$ 和所有实数 $p\\in[0,1]$，等式\n$$\n\\epsilon_o^{n,d}(p)=E_G(\\rho_{n,d}(p))\n$$\n是否成立？",
+      "title": "优化后的 GHZ 见证下界是否等于几何纠缠度？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235842-9094-XuEtAlNoisyGhzWitnessBoundEquality",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed party count and dimension are both three. Noiseless and fully mixed states at the two ends of the noise interval are included, and zero ensemble weights are allowed.",
+    "correspondence": {
+      "conclusion": "The target asserts equality of two real numbers at each admissible parameter tuple, with the optimized lower bound on the left and the geometric convex roof on the right.",
+      "correspondence": "Basis amplitudes encode the tensor product space, and the matrix and finite ensemble definitions reproduce the operations in the source, including the real parts of Hermitian expectations.",
+      "definitions": "Section 2.1 supplies the pure biseparable states. Section 4.2 specifies the state, geometric measure, witness expectation and two optimizations. The orthogonal set in Appendix B.3 fixes how the witness counts distinct basis words.",
+      "hypotheses": "The registered universal reading covers natural party counts and local dimensions at least three and every real noise fraction in the closed unit interval.",
+      "reviewer": "site-review-ljTlrp7Moahu-fXAIYRnAbqGUx997FcdtCK1Yc3GZ5M",
+      "scope": "The question is registered on the nondegenerate multipartite qudit range fixed in the Trureturing dossier. Its experimental motivation comes from Xu and coauthors, and the later strict-gap refutation has separate attribution.",
+      "source_statement": "The final paragraph of Section 4.2 on page 12 of arXiv version one asks whether the optimized witness bound equals the geometric measure of the corresponding noisy GHZ state."
+    },
+    "dependencies": "The target uses Mathlib for finite coordinates, complex matrices, real scalar actions, and real suprema and infima. The pinned Trureturing result is used in the separate solution file.",
+    "domains": "Computational words consist of one of the available local symbols for each party. State amplitudes and matrices are complex, while noise, slopes, probabilities, and the optimized values are real.",
+    "nonvacuity": "Three parties and three levels with any real noise fraction in the closed interval are admissible. A constant basis word is a unit biseparable vector, zero is an allowed slope, and the noisy density matrix has a finite normalized pure state ensemble.",
+    "preparer": "site-publication-3bb1fc0c1d28691fdd87391d7825ac6596389f16",
+    "reviewer": "site-review-ljTlrp7Moahu-fXAIYRnAbqGUx997FcdtCK1Yc3GZ5M",
+    "source_sha256": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342",
+    "target_digest": "d2a140ba48d95c1ec70aafd0554e5701d01069bdd1f97356540f1e631a4a164c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xin-Yu Xu",
+      "Qing Zhou",
+      "Shuai Zhao",
+      "Shu-Ming Hu",
+      "Li Li",
+      "Nai-Le Liu",
+      "Kai Chen"
+    ],
+    "locator": "arXiv:2211.05563v1, Section 4.2, last paragraph on page 12.",
+    "path": "README.md",
+    "prior_credit": "Xu and coauthors posed the question in the 2022 preprint. The Trureturing archive records a Lean refutation by a strict gap for three qutrits at white-noise fraction three eighths.",
+    "revision": "3bb1fc0c1d28691fdd87391d7825ac6596389f16",
+    "sha256": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342"
+  },
+  "source_digest": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342",
+  "sources": {
+    "README.md": {
+      "sha256": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\nabbrev XuGhzWord (n d : ℕ) := Fin n → Fin d\n\nnoncomputable def xuGhzRankOne {ι : Type*} (ψ : ι → ℂ) : Matrix ι ι ℂ :=\n  Matrix.vecMulVec ψ (star ψ)\n\ndef xuGhzIsUnit {ι : Type*} [Fintype ι] (ψ : ι → ℂ) : Prop :=\n  (∑ x, Complex.normSq (ψ x)) = 1\n\nnoncomputable def xuGhzVector (n d : ℕ) : XuGhzWord n d → ℂ := by\n  classical\n  exact fun x => if ∃ j : Fin d, ∀ i, x i = j then (Real.sqrt d : ℂ)⁻¹ else 0\n\ndef xuGhzIsBiseparable {n d : ℕ} (φ : XuGhzWord n d → ℂ) : Prop :=\n  xuGhzIsUnit φ ∧ ∃ a : Finset (Fin n), a.Nonempty ∧ aᶜ.Nonempty ∧\n    ∃ u : (a → Fin d) → ℂ, ∃ v : (↥aᶜ → Fin d) → ℂ,\n      ∀ x, φ x = u (fun i => x i) * v (fun i => x i)\n\nnoncomputable def xuGhzSupport (n d : ℕ) : Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ := by\n  classical\n  exact diagonal fun x => if (Finset.univ.image x).card ≤ 2 then 1 else 0\n\nnoncomputable def xuGhzWitness (n d : ℕ) : Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ :=\n  (1 / (d : ℝ)) • xuGhzSupport n d - xuGhzRankOne (xuGhzVector n d)\n\nnoncomputable def xuGhzNoisyState (n d : ℕ) (p : ℝ) :\n    Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ :=\n  (p / (d : ℝ) ^ n) • 1 + (1 - p) • xuGhzRankOne (xuGhzVector n d)\n\nnoncomputable def xuGhzWitnessValue (n d : ℕ) (p : ℝ) : ℝ :=\n  (trace (xuGhzNoisyState n d p * xuGhzWitness n d)).re\n\nnoncomputable def xuGhzPureMeasure {n d : ℕ} (ψ : XuGhzWord n d → ℂ) : ℝ :=\n  1 - sSup {t : ℝ | ∃ φ, xuGhzIsBiseparable φ ∧ t = Complex.normSq (star φ ⬝ᵥ ψ)}\n\nnoncomputable def xuGhzConvexRoof {n d : ℕ}\n    (ρ : Matrix (XuGhzWord n d) (XuGhzWord n d) ℂ) : ℝ :=\n  sInf {t : ℝ | ∃ (k : ℕ) (a : Fin k → ℝ) (ψ : Fin k → XuGhzWord n d → ℂ),\n    (∀ i, 0 ≤ a i) ∧ (∑ i, a i) = 1 ∧ (∀ i, xuGhzIsUnit (ψ i)) ∧\n    ρ = ∑ i, a i • xuGhzRankOne (ψ i) ∧ t = ∑ i, a i * xuGhzPureMeasure (ψ i)}\n\nnoncomputable def xuGhzConjugate (n d : ℕ) (r : ℝ) : ℝ :=\n  sSup {t : ℝ | ∃ ψ φ, xuGhzIsUnit ψ ∧ xuGhzIsBiseparable φ ∧\n    t = (star ψ ⬝ᵥ ((r • xuGhzWitness n d + xuGhzRankOne φ) *ᵥ ψ)).re - 1}\n\nnoncomputable def xuGhzOptimizedBound (n d : ℕ) (p : ℝ) : ℝ :=\n  sSup {t : ℝ | ∃ r : ℝ, t = r * xuGhzWitnessValue n d p - xuGhzConjugate n d r}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 3 ≤ n → 3 ≤ d → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n    xuGhzOptimizedBound n d p = xuGhzConvexRoof (xuGhzNoisyState n d p)\n",
+    "state": "preparing",
+    "target_digest": "d2a140ba48d95c1ec70aafd0554e5701d01069bdd1f97356540f1e631a4a164c"
+  },
+  "target_id": "proposition"
+}

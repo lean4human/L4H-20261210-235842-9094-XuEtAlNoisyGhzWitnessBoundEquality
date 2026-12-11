@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At noise zero the state is the pure GHZ projector, and at noise one it is the normalized identity. Party count and local dimension may equal three.",
+      "clause": "noisy-ghz-state",
+      "conclusion": "The white noise term is the identity scaled by the noise fraction divided by the full dimension. The second term is the GHZ projector with complementary weight.",
+      "definitions": "A word is a function from party coordinates to local symbols. Constant words have the reciprocal square root amplitude, and the rank-one matrix is the vector times its conjugate transpose.",
+      "dependencies": "The matrix scalar action is real and the underlying matrices are complex. The word type, rank-one operation and GHZ amplitudes are anchored at Lean lines 6 through 16.",
+      "hypotheses": "The dimension is at least three, so its square root and dimension power are nonzero. The closed noise interval makes both mixture weights nonnegative.",
+      "nonvacuity": "The constant words exist and are distinct for distinct symbols in the admitted range. Their equal amplitudes give the normalized GHZ vector.",
+      "quantifiers": "Every admissible party count, local dimension, and real noise fraction selects a noisy state. The GHZ amplitude ranges over all computational words.",
+      "scope_and_credit": "The family is the one defined by Xu and coauthors before the mixed state measure in Section 4.2. The source ranges over white noise rather than arbitrary perturbations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant words account for the separate sum in the paper. Words with exactly two symbols appear once as vectors in the orthogonal set.",
+      "clause": "support-and-witness",
+      "conclusion": "Subtracting the GHZ rank-one projector from the support projector divided by local dimension gives exactly the witness in equation twenty-three.",
+      "definitions": "The cardinality of the image of the coordinates counts distinct symbols. One is assigned to supported words and zero to the rest, giving the orthogonal projector.",
+      "dependencies": "The definition uses the computational basis, a finite image to count symbols, a diagonal matrix, and the same GHZ rank-one operator as the noisy state.",
+      "hypotheses": "The support includes all constant words and the distinct arrangements of two distinct symbols. The dimension is positive, so the reciprocal scaling is defined.",
+      "nonvacuity": "The all-zero word is in the support for every admissible dimension and party count. The witness is a well-defined Hermitian matrix.",
+      "quantifiers": "The diagonal entry is prescribed for every computational basis word at each admissible party count and dimension.",
+      "scope_and_credit": "Xu and coauthors specify the distinct orthogonal support in Appendix B.3. The frozen witness is their fixed construction for the GHZ family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cut can have a single party on either side, and every proper nonempty cut is allowed. A cut with an empty side cannot certify biseparability.",
+      "clause": "pure-biseparability",
+      "conclusion": "Pointwise multiplication of the two restricted amplitudes expresses the tensor product in the standard computational basis.",
+      "definitions": "A finite subset of parties and its complement describe the two sides. Restricting a computational word to each side evaluates the two complex amplitude functions.",
+      "dependencies": "This predicate depends on the finite word space and the unit norm predicate at Lean lines 11 and 12. The factors take values in the complex numbers.",
+      "hypotheses": "Both parts must be nonempty and the whole vector must have squared norm one. Product factors can be rescaled to unit vectors because their product has norm one.",
+      "nonvacuity": "A constant computational basis vector factors as two basis vectors along any such cut, so the biseparable set contains candidates.",
+      "quantifiers": "A unit pure vector qualifies when there exists a cut on which all of its computational amplitudes factor. The cut can depend on that vector.",
+      "scope_and_credit": "The paper treats decompositions of mixed biseparable states separately. Its pure state definition supplies the overlap and conjugate domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero overlap and overlap of one are permitted. For a unit biseparable input, its own vector is an admissible candidate.",
+      "clause": "pure-geometric-measure",
+      "conclusion": "The objective is one minus the supremum of the squared overlaps. The paper writes a maximum, which agrees with the supremum on the compact pure biseparable set.",
+      "definitions": "The squared modulus of the complex inner product is the norm square of the conjugated biseparable vector dotted with the input vector.",
+      "dependencies": "There are finitely many cuts. For each cut the tensor products of unit factor spheres form a compact set, and squared overlap is continuous.",
+      "hypotheses": "Biseparability includes global normalization. The application of the pure measure inside the convex roof uses only unit inputs.",
+      "nonvacuity": "A constant computational basis vector gives a nonempty optimization set. Unit-vector overlaps are bounded by one by the complex Cauchy Schwarz inequality.",
+      "quantifiers": "For each unit pure input, optimization ranges over every unit biseparable vector across any nontrivial partition.",
+      "scope_and_credit": "The definition is the geometric measure of genuine multipartite entanglement recalled by Xu and coauthors in Section 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight sum excludes size zero in Lean, giving the positive size in the prose. Zero weights and single-member ensembles remain available where valid.",
+      "clause": "mixed-geometric-measure",
+      "conclusion": "The real infimum of the admissible weighted values is the geometric convex roof on the noisy density matrix.",
+      "definitions": "The optimization values are the weighted sums of pure geometric measures. Exact reconstruction is the weighted sum of the corresponding rank-one matrices.",
+      "dependencies": "This construction uses the earlier pure measure, unit vectors, rank-one matrices, finite sums, and the real infimum.",
+      "hypotheses": "Weights are nonnegative and sum to one. Every pure vector is unit, each ensemble reproduces the full density matrix, and no uniform size bound is imposed.",
+      "nonvacuity": "The input is a positive semidefinite trace-one matrix in finite dimension. Its spectral decomposition gives a finite ensemble, and every objective value lies in the closed unit interval.",
+      "quantifiers": "The infimum ranges over all finite ensemble sizes, all real weight lists of that size, and all lists of unit vectors of that size.",
+      "scope_and_credit": "Equation twenty-one gives the convex roof. The frozen definition makes the finite ensemble convention explicit and includes all such ensembles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace remains defined at both endpoint states and may have either sign. No sign restriction appears as a target hypothesis.",
+      "clause": "real-witness-expectation",
+      "conclusion": "The Lean witness value gives the same scalar as the trace in the paper. This value is multiplied by the real slope in the optimized estimate.",
+      "definitions": "The expectation is the trace of the noisy density matrix times the witness matrix. Taking its real part returns a real number.",
+      "dependencies": "The readout depends on the fixed GHZ witness and the white noise mixture, and uses the real projection of a complex trace.",
+      "hypotheses": "The state and the witness are Hermitian. The trace of their product is real because conjugation reverses the order and the trace is cyclic.",
+      "nonvacuity": "Both matrices have the same finite index type, so their product and trace are defined for every tuple under review.",
+      "quantifiers": "For each admissible noise fraction, party count, and local dimension there is one trace expectation for the specified witness.",
+      "scope_and_credit": "This is the expectation preceding equation twenty-four in the paper. It is the datum held fixed while the estimate varies the slope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slope may be zero, positive, or negative. The probe vector may itself be biseparable and is allowed to equal the second vector.",
+      "clause": "geometric-conjugate",
+      "conclusion": "Taking the real supremum of these values agrees with the iterated supremum in equation twenty-five because the variables range independently.",
+      "definitions": "The Hermitian operator is the slope times the witness plus the rank-one projector of the biseparable vector. The real quadratic form is decreased by one.",
+      "dependencies": "The terms use the fixed witness and the rank-one operator. The combined operator is Hermitian, so the real projection leaves its expectation unchanged.",
+      "hypotheses": "The probe vector has norm one and the second vector is unit and biseparable. The witness is the one specified by equation twenty-three.",
+      "nonvacuity": "The all-zero word as a basis vector can serve in both slots. For each fixed slope the continuous quadratic form on the finite-dimensional unit spheres is bounded.",
+      "quantifiers": "For a fixed real slope, both the unit pure probe vector and the unit biseparable vector range over their full respective sets.",
+      "scope_and_credit": "Equation twenty-five defines the conjugate used by the target. The formula in equation twenty-six is presented in the paper as an evaluation of this defining optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slope set includes zero and both signs, and the estimate is defined for both endpoints of the noise interval.",
+      "clause": "optimized-witness-estimate",
+      "conclusion": "The supremum yields the left-hand side of the equality asked in the paper. Equation twenty-four first presents this value as a lower bound.",
+      "definitions": "The quantity optimized is the slope times the real witness expectation on the noisy state minus the conjugate at that same slope.",
+      "dependencies": "The signed term depends on the real trace expectation and the conjugate defined over the probe and biseparable vector.",
+      "hypotheses": "The state parameters meet the registered GHZ conditions. Equation twenty-four admits the full real slope range without an additional sign condition.",
+      "nonvacuity": "Zero supplies a candidate for the outer supremum. Equation twenty-four bounds the estimate above by the geometric measure of the physical noisy state.",
+      "quantifiers": "At each fixed admissible noisy state the outer supremum ranges over every real slope, and each slope has its own conjugate value.",
+      "scope_and_credit": "The outer objective reproduces the single witness estimate in Section 4.2. The formalization uses the optimization that defines it in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parameter lower bounds are inclusive, and the exact noise endpoints are covered. The preprint discusses the qubit case separately in the Figure 3 caption.",
+      "clause": "universal-equality",
+      "conclusion": "The target is the affirmative universal equality. Its logical negation follows from one admissible tuple with a strict inequality between the two values.",
+      "definitions": "The equality compares the optimized estimate constructed from the specified GHZ witness with the geometric convex roof of the very same noisy state.",
+      "dependencies": "The equality uses the definitions in equations twenty-one and twenty-three through twenty-five and the distinct orthogonal support from Appendix B.3.",
+      "hypotheses": "The target assumptions are the two lower bounds on the integer parameters and the two inclusive real bounds on the noise fraction.",
+      "nonvacuity": "The tuple with three parties, dimension three, and noise three eighths meets all stated assumptions, so the quantified family is inhabited.",
+      "quantifiers": "The target quantifies over every natural party count and local dimension of at least three, then every real noise fraction between zero and one inclusive.",
+      "scope_and_credit": "The equality question is credited to Xu and coauthors in the 2022 preprint. The explicit universal range follows the dossier, and the later strict-gap refutation is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f6919f8d808709971b0a3750c8fb3440452bff81c669df3cc2285e5f2c0a362",
+  "repository": "lean4human/L4H-20261210-235842-9094-XuEtAlNoisyGhzWitnessBoundEquality",
+  "reviewer_operation": "site-review-ljTlrp7Moahu-fXAIYRnAbqGUx997FcdtCK1Yc3GZ5M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Section 4.2 asks the equality for the noisy GHZ family. The frozen definitions retain the normalized state, the exact orthogonal witness support, all real slopes, both pure probe domains, and the finite ensemble convex roof of the same matrix. Section 2.1 and Appendix B.3 supply the factorization and support conditions. The explicit parameter range follows issue 25044 and includes the noise endpoints. The paper states the lower bound and leaves its equality question open, with the later refutation separately credited.",
+  "source_digest": "308e7a1d0a802d4310f8fac5700caaa4a46871eefd0ec6b81db4704d97f2e342",
+  "target_id": "proposition"
+}
